@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Aarwej 🎂</title>
+  <style>
+    :root {
+      --primary: #ff4b6e;
+      --secondary: #ffb347;
+      --dark: #0b1020;
+      --light: #ffffff;
+      --glass-bg: rgba(255, 255, 255, 0.08);
+      --border-glass: rgba(255, 255, 255, 0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #ff9a9e, #1a1a2e 55%);
+      color: var(--light);
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 14px 32px;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--border-glass);
+      border-radius: 24px;
+      padding: 18px 16px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ff9a9e, #fad0c4);
+      color: #402b3a;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .sub {
+      opacity: 0.9;
+      font-size: 0.95rem;
+    }
+
+    .highlight-name {
+      font-weight: 700;
+      background: linear-gradient(120deg, #ffe259, #ffa751);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .date-pill {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px dashed rgba(255, 255, 255, 0.45);
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .date-pill span {
+      font-weight: 600;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      h1 {
+        font-size: 1.7rem;
+      }
+    }
+
+    .message-card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .message-text {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      opacity: 0.95;
+    }
+
+    .from {
+      margin-top: 4px;
+      font-size: 0.9rem;
+      opacity: 0.9;
+      font-weight: 500;
+    }
+
+    .from span {
+      font-weight: 700;
+      color: #ffe082;
+    }
+
+    .audio-section {
+      margin-top: 4px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.85rem;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 6px;
+      outline: none;
+    }
+
+    .audio-note {
+      opacity: 0.8;
+      font-size: 0.8rem;
+    }
+
+    .countdown-card {
+      background: rgba(0, 0, 0, 0.38);
+      border-radius: 20px;
+      padding: 12px 12px 13px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .countdown-title {
+      font-size: 0.9rem;
+      opacity: 0.95;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .time-box {
+      background: rgba(15, 15, 35, 0.9);
+      border-radius: 14px;
+      padding: 6px 4px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .time-value {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .time-label {
+      font-size: 0.7rem;
+      opacity: 0.7;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #ff6b81;
+      box-shadow: 0 0 10px #ff6b81;
+    }
+
+    .gallery-card {
+      margin-top: 6px;
+      padding: 12px;
+      border-radius: 20px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+
+    .gallery-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .gallery-count {
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+      aspect-ratio: 3 / 4;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .gallery-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.55),
+        transparent 55%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      left: 8px;
+      bottom: 6px;
+      right: 8px;
+      font-size: 0.75rem;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 0.25s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-item:hover::after {
+      opacity: 1;
+    }
+
+    .gallery-item:hover .gallery-caption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.8rem;
+      opacity: 0.75;
+    }
+
+    .heart {
+      color: #ffb3c1;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="glass-card">
+      <!-- HERO -->
+      <header class="hero">
+        <div class="tag">Birthday Special</div>
+        Dear <span class="highlight-name">Aarwej Bhai</span>,
+        <p class="sub">
+          A small surprise website made just for you, to celebrate your big day.
+        </p>
+        <div class="date-pill">
+          🎂 <span>14 / 01 / 2026</span> &nbsp;·&nbsp; India
+        </div>
+      </header>
+
+      <!-- MAIN LAYOUT -->
+      <section class="layout">
+        <!-- Left: Message + Audio -->
+        <div class="message-card">
+          <div>
+            <p class="message-text">
+              Dear <span class="highlight-name">Aarwej</span>,  
+              aaj ka din sirf tumhara hai. Har saal ki tarah is saal bhi
+              meri dua hai ki tumhara har sapna poora ho, tension kam ho,
+              khushiyan zyada ho, aur har din aaj se bhi behtar ho.  
+              <br /><br />
+              Zindagi ke is safar mein main hamesha tumhare saath hoon –
+              chahe distance ho ya situation, tum meri life ka important part ho.
+              Stay the same, real and original.
+            </p>
+
+            <p class="from">
+              With lots of love,<br />
+              <span>Rashid</span>
+            </p>
+          </div>
+
+          <div class="audio-section">
+  <strong>Happy Birthday Song 🎵</strong>
+  <p class="audio-note">
+    Agar song auto start na ho to play button dabana.
+  </p>
+  <audio controls>
+    <source src="audio/birthday_song.mp4" type="audio/mp4">
+    Your browser does not support the audio tag.
+  </audio>
+</div>
+
+        <!-- Right: Countdown -->
+        <aside class="countdown-card">
+          <div class="countdown-title">
+            Countdown to your birthday on <strong>14 January 2026</strong> 🎯
+          </div>
+          <div class="countdown-grid" id="countdown">
+            <div class="time-box">
+              <div class="time-value" id="days">--</div>
+              <div class="time-label">Days</div>
+            </div>
+            <div class="time-box">
+              <div class="time-value" id="hours">--</div>
+              <div class="time-label">Hours</div>
+            </div>
+            <div class="time-box">
+              <div class="time-value" id="minutes">--</div>
+              <div class="time-label">Min</div>
+            </div>
+            <div class="time-box">
+              <div class="time-value" id="seconds">--</div>
+              <div class="time-label">Sec</div>
+            </div>
+          </div>
+          <div class="live-badge" id="countdown-text">
+            <span class="dot"></span>
+            Counting every second for your special day…
+          </div>
+        </aside>
+      </section>
+
+      <!-- GALLERY (4 PHOTOS) -->
+      <section class="gallery-card">
+        <div class="gallery-header">
+          <div class="gallery-title">Memories with Aarwej 📸</div>
+          <div class="gallery-count">4 special photos</div>
+        </div>
+        <div class="gallery">
+          <div class="gallery-item">
+            <img src="images/photo1.jpg" alt="Memory 1" />
+            <div class="gallery-caption">Moment 1 • One of my favourite pictures of you.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="images/photo2.jpg" alt="Memory 2" />
+            <div class="gallery-caption">Moment 2 • The smile that always stands out.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="images/photo3.jpg" alt="Memory 3" />
+            <div class="gallery-caption">Moment 3 • A day I never want to forget.</div>
+          </div>
+          <div class="gallery-item">
+            <img src="images/photo4.jpg" alt="Memory 4" />
+            <div class="gallery-caption">Moment 4 • Just you being you, perfectly.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer">
+        Made with <span class="heart">♥</span> only for
+        Happy Birthday <span class="highlight-name">Aarwej Bhai 🎉</span>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // Countdown for 14 Jan 2026, India time (UTC+05:30)
+    const targetDate = new Date("2026-01-14T00:00:00+05:30").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      const daysEl = document.getElementById("days");
+      const hoursEl = document.getElementById("hours");
+      const minutesEl = document.getElementById("minutes");
+      const secondsEl = document.getElementById("seconds");
+      const textEl = document.getElementById("countdown-text");
+
+      if (diff <= 0) {
+        daysEl.textContent = "00";
+        hoursEl.textContent = "00";
+        minutesEl.textContent = "00";
+        secondsEl.textContent = "00";
+        textEl.innerHTML = "🎂 Today is your day, happy birthday Aarwej!";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor(
+        (diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+      );
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      daysEl.textContent = String(days).padStart(2, "0");
+      hoursEl.textContent = String(hours).padStart(2, "0");
+      minutesEl.textContent = String(minutes).padStart(2, "0");
+      secondsEl.textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
